@@ -1,0 +1,35 @@
+version: "3.8"
+
+services:
+  app:
+    build: .
+    container_name: crudstudentapp
+    ports:
+      - "8080:8080"
+    networks:
+      - s-networks
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/dockerpractice
+      SPRING_DATASOURCE_USERNAME: rajeev
+      SPRING_DATASOURCE_PASSWORD: raj1234
+
+  postgres:
+    image: postgres:15
+    container_name: postgres-db
+    environment:
+      POSTGRES_DB: dockerpractice
+      POSTGRES_USER: rajeev
+      POSTGRES_PASSWORD: raj1234
+    ports:
+      - "5433:5432"
+    networks:
+      - s-networks
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+
+networks:
+  s-networks:
+    driver: bridge
+
+volumes:
+  postgres-data:
